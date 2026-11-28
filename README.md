@@ -2,6 +2,8 @@
 
 The dTelecom React Native SDK 2.1 for iOS and Android connects to dTelecom rooms, publishes camera and microphone tracks, renders remote video and exchanges room data. It uses the same room client as dTelecom web apps. The [iOS and Android example app](example/README.md) joins [Meet meetings](https://dtelecom-meet.vercel.app/) and [Live streams](https://dtelecom-live.vercel.app/) using the browser’s invite link or QR code. In both apps, mobile participants can hear desktop audio and see camera video and shared screens.
 
+[![Rooms native builds](https://github.com/dTelecom/client-sdk-react-native/actions/workflows/native_build.yaml/badge.svg?branch=dtelecom-m150)](https://github.com/dTelecom/client-sdk-react-native/actions/workflows/native_build.yaml)
+
 ## Install
 
 Use React Native 0.86, React 19.2.3 and Node 22.13 or later within Node 22. The SDK supports iOS 15.1 or later and Android API 24 or later. npm resolves its pinned room client (1.13.0) and WebRTC bridge (150.2.0) automatically.

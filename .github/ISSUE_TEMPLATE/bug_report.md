@@ -28,14 +28,14 @@ If applicable, add screenshots to help explain your problem.
 
 **Device Info:**
 
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
+ - Device: [e.g. iPhone 13 mini]
+ - OS: [e.g. iOS version]
 
 **Dependencies Info (please reference your package-lock.json or yarn.lock file):**
 
- - @dtelecom/react-native: [e.g. commit hash]
- - @dtelecom/livekit-client: [e.g. 1.6.0]
- - @dtelelcom/react-native-webrtc: [e.g. 106.0.0]
+ - @dtelecom/react-native: [installed version]
+ - @dtelecom/livekit-client: [e.g. 1.13.0]
+ - @dtelecom/react-native-webrtc: [e.g. 150.2.0]
 
 **Additional context**
 Add any other context about the problem here.
