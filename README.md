@@ -1,6 +1,6 @@
 # dTelecom React Native SDK
 
-The dTelecom React Native SDK 2.1 for iOS and Android connects to dTelecom rooms, publishes camera and microphone tracks, renders remote video and exchanges room data. It uses the same room client as dTelecom web apps. The [iOS and Android example app](example/README.md) joins [Meet meetings](https://dtelecom-meet.vercel.app/) and [Live streams](https://dtelecom-live.vercel.app/) using the browser’s invite link or QR code. In both apps, mobile participants can hear desktop audio and see camera video and shared screens.
+The dTelecom React Native SDK 2.1 for iOS and Android connects to dTelecom rooms, publishes camera and microphone tracks, renders remote video and exchanges room data. It uses the same room client as dTelecom web apps and supports [encrypted audio and video with an app-supplied key](https://docs.dtelecom.org/guides/react-native/#encrypt-room-audio-and-video) and [native calling with app-provided push delivery](https://docs.dtelecom.org/guides/react-native/#add-room-controls-and-system-calls). The [iOS and Android example app](https://github.com/dTelecom/client-sdk-react-native/tree/v2.1.0/example) joins [Meet meetings](https://dtelecom-meet.vercel.app/) and [Live streams](https://dtelecom-live.vercel.app/) using the browser’s invite link or QR code. In both apps, mobile participants can hear desktop audio and see camera video and shared screens.
 
 [![Rooms native builds](https://github.com/dTelecom/client-sdk-react-native/actions/workflows/native_build.yaml/badge.svg?branch=dtelecom-m150)](https://github.com/dTelecom/client-sdk-react-native/actions/workflows/native_build.yaml)
 
@@ -63,7 +63,7 @@ export async function joinRoom(credentials: RoomCredentials) {
 
 Joining leaves capture under the app's control. After the participant grants permission, call `room.localParticipant.setMicrophoneEnabled(true)` or `setCameraEnabled(true)`. Pass a subscribed video track to `<VideoView videoTrack={track} />`. On Android, `useTextureView` supports overlapping or clipped tiles. On leave, disconnect the room and stop the audio session.
 
-The example includes the invite exchange, publish controls, viewer playback, chat and audio routing. The 1.x SDK and its 104.x bridge are legacy releases. [Example app](example/README.md) · [SDK catalog](https://docs.dtelecom.org/reference/sdks/)
+The example includes the invite exchange, publish controls, viewer playback, chat and audio routing. The 1.x SDK and its 104.x bridge are legacy releases. [Example app](https://github.com/dTelecom/client-sdk-react-native/tree/v2.1.0/example) · [SDK catalog](https://docs.dtelecom.org/reference/sdks/)
 
 ## License
 
