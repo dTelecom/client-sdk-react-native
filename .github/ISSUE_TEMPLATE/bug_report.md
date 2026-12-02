@@ -34,7 +34,7 @@ If applicable, add screenshots to help explain your problem.
 **Dependencies Info (please reference your package-lock.json or yarn.lock file):**
 
  - @dtelecom/react-native: [installed version]
- - @dtelecom/livekit-client: [e.g. 1.13.0]
+ - @dtelecom/livekit-client: [e.g. 1.13.2]
  - @dtelecom/react-native-webrtc: [e.g. 150.2.0]
 
 **Additional context**

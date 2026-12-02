@@ -1,6 +1,6 @@
 {
   "name": "@dtelecom/react-native",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "React Native SDK for dTelecom rooms on iOS and Android",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -79,13 +79,13 @@
     "release-it": "^14.2.2",
     "typedoc": "0.28.14",
     "typescript": "5.9.3",
-    "@dtelecom/livekit-client": "1.13.0",
+    "@dtelecom/livekit-client": "1.13.2",
     "@react-native/babel-preset": "0.86.0",
     "@react-native/jest-preset": "0.86.0",
     "react-test-renderer": "19.2.3"
   },
   "peerDependencies": {
-    "@dtelecom/livekit-client": "1.13.0",
+    "@dtelecom/livekit-client": "1.13.2",
     "@dtelecom/react-native-webrtc": "150.2.0",
     "react": "^19.2.3",
     "react-native": "0.86.x"

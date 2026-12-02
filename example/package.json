@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@dtelecom/livekit-client": "1.13.0",
-    "@dtelecom/react-native": "2.1.0",
+    "@dtelecom/livekit-client": "1.13.2",
+    "@dtelecom/react-native": "2.1.2",
     "@dtelecom/react-native-webrtc": "150.2.0",
     "react": "19.2.3",
     "react-native": "0.86.0",

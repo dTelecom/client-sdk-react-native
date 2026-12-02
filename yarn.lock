@@ -2634,10 +2634,10 @@
   dependencies:
     "@cspotcode/source-map-consumer" "0.8.0"
 
-"@dtelecom/livekit-client@1.13.0":
-  version "1.13.0"
-  resolved "https://registry.npmjs.org/@dtelecom/livekit-client/-/livekit-client-1.13.0.tgz#18c6adc6c4aec4c9f1d5c56c03a087658b3f5571"
-  integrity sha512-T6vOJn2WAsHReOKlsaNIZtxopCrUYl5uEqwhclrT48v2++hXl947Cynq0MxQej6AnBRyXj4kt4Lx9ID09u4p2g==
+"@dtelecom/livekit-client@1.13.2":
+  version "1.13.2"
+  resolved "https://registry.yarnpkg.com/@dtelecom/livekit-client/-/livekit-client-1.13.2.tgz#c5a4223779ae33ec95f6dd9401292bb09c10f696"
+  integrity sha512-+UoE1ITU6wCuaA2HerZHwZm5VywU1jWIACfAbTOZSYWt7rU6G7A3PBv6XbcbelY4pmwgPDfWDM14X877pB2dNQ==
   dependencies:
     eventemitter3 "^5.0.1"
     loglevel "^1.8.0"
