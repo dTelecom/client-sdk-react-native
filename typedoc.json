@@ -1,4 +1,4 @@
 {
     "entryPoints": ["src/index.tsx"],
-    "out": "docs"
+    "out": "build/typedoc"
 }

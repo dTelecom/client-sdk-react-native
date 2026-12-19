@@ -30,7 +30,7 @@
     "excludeExternals": true,
     "includeVersion": true,
     "name": "DTelecom React Native Client SDK",
-    "out": "docs",
+    "out": "build/typedoc",
     "theme": "default"
   }
 }

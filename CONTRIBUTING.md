@@ -4,7 +4,7 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-Use Node 22 and Yarn Classic 1.22.22 in the SDK checkout. Install the pinned dependencies and check the wrapper before creating its npm tarball.
+Use Node 22.22.2 or newer within 22.x, or Node 24.15.0 or newer within 24.x, with Yarn Classic 1.22.22. The release tools require these versions in the SDK checkout. Apps using the published wrapper do not install these tools. Install the pinned dependencies and check the wrapper before creating its npm tarball.
 
 ```sh
 corepack enable
@@ -42,13 +42,9 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
+Use the [npm release workflow](.github/workflows/npm-release.yml) on `dtelecom-m150`. Run `check` for the intended version first. After the required push checks pass, run `stage` and review the package contents and integrity before approving publication on npm. Verify the registry digest against the staged artifact.
 
-To publish new versions, run the following:
-
-```sh
-yarn release
-```
+The local `yarn release` command can create tags and publish directly. Keep it out of the staged release process.
 
 ### Scripts
 
