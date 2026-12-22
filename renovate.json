@@ -78,5 +78,8 @@
     "labels": [
       "security"
     ]
-  }
+  },
+  "includePaths": [
+    "!{ci,example}/**"
+  ]
 }
