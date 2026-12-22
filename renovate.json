@@ -63,6 +63,30 @@
         "replacement"
       ],
       "enabled": false
+    },
+    {
+      "description": "Use the Git reference for the pinned AudioSwitch commit",
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchFileNames": [
+        "android/build.gradle"
+      ],
+      "matchDepNames": [
+        "com.github.davidliu:audioswitch"
+      ],
+      "matchCurrentValue": "/^[0-9a-f]{40}$/",
+      "enabled": false
+    },
+    {
+      "matchDatasources": [
+        "git-refs"
+      ],
+      "matchDepNames": [
+        "davidliu/audioswitch"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ],
   "vulnerabilityAlerts": {
@@ -81,5 +105,20 @@
   },
   "includePaths": [
     "!{ci,example}/**"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^android\\/build\\.gradle$/"
+      ],
+      "matchStrings": [
+        "com\\.github\\.davidliu:audioswitch:(?<currentDigest>[0-9a-f]{40})['\"]"
+      ],
+      "currentValueTemplate": "dl/jitpack",
+      "depNameTemplate": "davidliu/audioswitch",
+      "packageNameTemplate": "https://github.com/davidliu/audioswitch",
+      "datasourceTemplate": "git-refs"
+    }
   ]
 }
