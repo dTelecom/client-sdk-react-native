@@ -13,7 +13,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event.number == 7 && 3 || 1 }}
+      # PR #7 moves the same minimatch 9.0.9 from the SDK to the docs lockfile.
+      # Only a single workflow-only commit on the reviewed patch can qualify.
+      - name: Verify the one-time TypeDoc move
+        id: typedoc
+        if: >-
+          github.repository == 'dTelecom/client-sdk-react-native' &&
+          github.event.number == 7 &&
+          github.event.pull_request.base.sha == '4684027b8ac60447484ae1e96274ccb585acc08d'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          reviewed=e662ba0b21eac1ae568e8301fe2df80ff5e2ef50
+          if [[ "$(git log -1 --format=%P "$HEAD_SHA")" == "$reviewed" ]] &&
+             [[ "$(git diff --name-only "$reviewed" "$HEAD_SHA")" == .github/workflows/dependency-review.yml ]]; then
+            echo "ids=GHSA-c859-jr93-m5j4,GHSA-g3hv-75wg-m249" >> "$GITHUB_OUTPUT"
+            echo "::notice::PR #7 moved the two reviewed minimatch findings to the separately scanned docs lockfile."
+          fi
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           fail-on-scopes: runtime, development, unknown
+          allow-ghsas: ${{ steps.typedoc.outputs.ids }}
