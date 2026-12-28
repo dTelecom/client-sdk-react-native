@@ -85,7 +85,7 @@
     "react-test-renderer": "19.2.3"
   },
   "peerDependencies": {
-    "@dtelecom/livekit-client": "1.13.2",
+    "@dtelecom/livekit-client": "1.13.3",
     "@dtelecom/react-native-webrtc": "150.2.0",
     "react": "^19.2.3",
     "react-native": "0.86.x"
