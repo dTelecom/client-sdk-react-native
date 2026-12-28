@@ -40,6 +40,17 @@ We use [TypeScript](https://www.typescriptlang.org/) for type checking, [ESLint]
 
 Our pre-commit hooks verify that the linter and tests pass when committing.
 
+### API documentation
+
+After the SDK install, run these commands from the repository root to generate `build/typedoc/index.html`.
+
+```sh
+yarn --cwd tools/typedoc install --frozen-lockfile --ignore-scripts --non-interactive
+yarn build-docs
+```
+
+TypeDoc has a private manifest and lockfile under `tools/typedoc`. The npm release builds the SDK with the root lockfile alone. CI builds the docs after the SDK and scans both lockfiles on pull requests, default branch pushes and the daily schedule. Only the documentation scan can use the existing time-limited TypeDoc reviews.
+
 ### Publishing to npm
 
 Use the [npm release workflow](.github/workflows/npm-release.yml) on `dtelecom-m150`. Run `check` for the intended version first. After the required push checks pass, run `stage` and review the package contents and integrity before approving publication on npm. Verify the registry digest against the staged artifact.

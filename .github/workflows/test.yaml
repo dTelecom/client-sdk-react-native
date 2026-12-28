@@ -19,3 +19,8 @@ jobs:
       - run: yarn lint
       - run: yarn test --runInBand
       - run: yarn prepare
+      - name: Build the API docs with their locked tools
+        run: |
+          yarn --cwd tools/typedoc install --frozen-lockfile --ignore-scripts --non-interactive
+          yarn build-docs
+          test -s build/typedoc/index.html

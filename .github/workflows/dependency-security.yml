@@ -34,21 +34,38 @@ jobs:
           curl -fsSL --retry 3 https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64 -o "$RUNNER_TEMP/osv"
           echo "8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494  $RUNNER_TEMP/osv" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv"
-          scan="$RUNNER_TEMP/locked.json"
-          status=0
-          "$RUNNER_TEMP/osv" scan source --lockfile yarn.lock --all-packages --format json > "$scan" || status=$?
-          [[ "$status" == 0 || "$status" == 1 ]] || exit "$status"
-          jq -e --argjson rc "$status" '
-            (.results | type == "array" and length == 1) and
-            (.results[0].source | .type == "lockfile" and (.path | endswith("/yarn.lock"))) and
-            (.results[0].packages | type == "array" and length > 0 and
-              all(.[]; .package.ecosystem == "npm" and (.package.name | type == "string" and length > 0) and
-                (.package.version | type == "string" and length > 0) and
-                ((has("vulnerabilities") | not) or
-                  (.vulnerabilities | type == "array" and all(.[]; .id | type == "string" and length > 0)))) and
-              (any(.[]; (.vulnerabilities | length) > 0) == ($rc == 1)))
-          ' "$scan" >/dev/null
-          jq -r '"OSV lockfile matches: " + ([.results[].packages[].vulnerabilities[]?.id] | length | tostring)' "$scan" >> "$GITHUB_STEP_SUMMARY"
+          scan_lock() {
+            local scan="$1"
+            status=0
+            "$RUNNER_TEMP/osv" scan source --lockfile yarn.lock --all-packages --format json > "$scan" || status=$?
+            [[ "$status" == 0 || "$status" == 1 ]] || exit "$status"
+            jq -e --argjson rc "$status" '
+              (.results | type == "array" and length == 1) and
+              (.results[0].source | .type == "lockfile" and (.path | endswith("/yarn.lock"))) and
+              (.results[0].packages | type == "array" and length > 0 and
+                all(.[]; .package.ecosystem == "npm" and (.package.name | type == "string" and length > 0) and
+                  (.package.version | type == "string" and length > 0) and
+                  ((has("vulnerabilities") | not) or
+                    (.vulnerabilities | type == "array" and all(.[]; .id | type == "string" and length > 0)))) and
+                (any(.[]; (.vulnerabilities | length) > 0) == ($rc == 1)))
+            ' "$scan" >/dev/null
+            jq -r '"OSV lockfile matches: " + ([.results[].packages[].vulnerabilities[]?.id] | length | tostring)' "$scan" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          echo '### SDK and build tools' >> "$GITHUB_STEP_SUMMARY"
+          scan_lock "$RUNNER_TEMP/locked.json"
+          sdk_status=$status
+
+          echo '### API documentation' >> "$GITHUB_STEP_SUMMARY"
+          # Run the trusted checker against the docs graph and the proposed review records.
+          POLICY="$GITHUB_WORKSPACE/$POLICY"
+          docs=$(mktemp -d "$RUNNER_TEMP/typedoc.XXXXXXXX")
+          cp tools/typedoc/{package.json,yarn.lock} "$docs/"
+          mkdir -p "$docs/.github/maintenance"
+          cp .github/maintenance/reviews.json "$docs/.github/maintenance/"
+          cd "$docs"
+          scan="$RUNNER_TEMP/typedoc.json"
+          scan_lock "$scan"
           parser=''
           if [[ "$status" == 1 ]]; then
             # Read the Yarn Classic graph with its official parser. Never install PR dependencies.
@@ -60,6 +77,14 @@ jobs:
             python3 -I "$POLICY/check_kev.py" < "$RUNNER_TEMP/aliases"
           fi
           node "$POLICY/maintenance/yarn.cjs" "$scan" "$parser"
+          exit "$sdk_status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: typedoc-dependencies
+          path: ${{ runner.temp }}/typedoc.json
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

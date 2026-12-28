@@ -1,0 +1,10 @@
+{
+  "name": "dtelecom-react-native-docs",
+  "version": "0.0.0",
+  "private": true,
+  "devDependencies": {
+    "typedoc": "0.28.14",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "yarn@1.22.22"
+}
