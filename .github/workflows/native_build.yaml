@@ -20,8 +20,15 @@ jobs:
       - run: corepack enable
       - run: yarn install --frozen-lockfile
       - run: npm pack --pack-destination "$RUNNER_TEMP"
-      - working-directory: example
-        run: npm install --no-save "$RUNNER_TEMP"/dtelecom-react-native-*.tgz
+      - name: Install the candidate SDK and its exact room client together
+        working-directory: example
+        run: |
+          client=$(node -p "require('../package.json').peerDependencies['@dtelecom/livekit-client']")
+          [[ "$client" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$client" = "$(node -p "require('../package.json').devDependencies['@dtelecom/livekit-client']")"
+          npm install --prefix "$PWD" --no-save "$RUNNER_TEMP"/dtelecom-react-native-*.tgz "@dtelecom/livekit-client@$client"
+          test "$client" = "$(node -p "require('./node_modules/@dtelecom/livekit-client/package.json').version")"
+          test "$(node -p "require('../package.json').version")" = "$(node -p "require('./node_modules/@dtelecom/react-native/package.json').version")"
       - working-directory: example
         run: npm test && npm run typecheck
       - if: runner.os == 'Linux'

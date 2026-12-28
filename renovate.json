@@ -65,6 +65,21 @@
       "enabled": false
     },
     {
+      "description": "Update the exact room client development and peer versions together",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "@dtelecom/livekit-client"
+      ],
+      "matchDepTypes": [
+        "devDependencies",
+        "peerDependencies"
+      ],
+      "groupName": "dTelecom room client",
+      "rangeStrategy": "pin"
+    },
+    {
       "description": "Use the Git reference for the pinned AudioSwitch commit",
       "matchManagers": [
         "gradle"

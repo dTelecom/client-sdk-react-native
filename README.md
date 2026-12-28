@@ -6,10 +6,16 @@ The dTelecom React Native SDK 2.1 for iOS and Android connects to dTelecom rooms
 
 ## Install
 
-Use React Native 0.86, React 19.2.3 and Node 22.13 or later within Node 22. The SDK supports iOS 15.1 or later and Android API 24 or later. npm resolves its pinned room client (1.13.2) and WebRTC bridge (150.2.0) automatically.
+Use React Native 0.86, React 19.2.3 and Node 22.13 or later within Node 22. The SDK supports iOS 15.1 or later and Android API 24 or later. npm resolves its pinned room client (1.13.3) and WebRTC bridge (150.2.0) automatically.
 
 ```sh
-npm install @dtelecom/react-native@2.1.2
+npm install @dtelecom/react-native@2.1.3
+```
+
+If your app explicitly pins the room client, upgrade both packages in the same install to avoid a peer dependency conflict.
+
+```sh
+npm install --save-exact @dtelecom/react-native@2.1.3 @dtelecom/livekit-client@1.13.3
 ```
 
 On iOS, include both sources in your Podfile and run `bundle exec pod install` from the iOS directory. The first source supplies the pinned WebRTC binary. Add camera and microphone usage descriptions if the app offers capture.
