@@ -28,7 +28,7 @@
     "!**/__mocks__",
     "NOTICE"
   ],
-  "repository": "https://github.com/dtelecom/client-sdk-react-native",
+  "repository": "https://github.com/dTelecom/client-sdk-react-native",
   "author": "dTelecom (https://dtelecom.org/)",
   "license": "Apache-2.0",
   "bugs": {
