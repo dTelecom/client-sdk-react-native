@@ -1,5 +1,5 @@
 PODS:
-  - dtelecom-react-native (2.1.2):
+  - dtelecom-react-native (2.1.3):
     - dtelecom-react-native-webrtc (= 150.2.0)
     - React-Core
   - dtelecom-react-native-webrtc (150.2.0):
@@ -2171,7 +2171,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  dtelecom-react-native: 6dfeceb57a6a7f98cc215fd6e58dbe42b2e9315a
+  dtelecom-react-native: ba1f0cc1ee96bf844d72a240d2d3ed18615f5cff
   dtelecom-react-native-webrtc: c62ac63d806092a7b0bbc28a94edd1f8c5402f30
   FBLazyVector: b3e7ad108f0d882e30445c5527d774e3fd432f3d
   hermes-engine: bef4fcf2f625443b080d153fcd1fe91304c2f479

@@ -13,26 +13,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event.number == 7 && 3 || 1 }}
-      # PR #7 moves the same minimatch 9.0.9 from the SDK to the docs lockfile.
-      # Only a single workflow-only commit on the reviewed patch can qualify.
-      - name: Verify the one-time TypeDoc move
-        id: typedoc
+          fetch-depth: ${{ github.event.number == 9 && 3 || 1 }}
+      # Alert #512 already covers the example Gemfile. CocoaPods Core requires Active Support < 8.
+      # Only a single workflow-only commit on the reviewed PR #9 tree can qualify.
+      - name: Verify the reviewed example lockfile for PR 9
+        id: example
         if: >-
           github.repository == 'dTelecom/client-sdk-react-native' &&
-          github.event.number == 7 &&
-          github.event.pull_request.base.sha == '4684027b8ac60447484ae1e96274ccb585acc08d'
+          github.event.number == 9 &&
+          github.event.pull_request.base.sha == 'd818d61bb56ae744dcf05f54db41c488664df862'
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          reviewed=e662ba0b21eac1ae568e8301fe2df80ff5e2ef50
-          if [[ "$(git log -1 --format=%P "$HEAD_SHA")" == "$reviewed" ]] &&
-             [[ "$(git diff --name-only "$reviewed" "$HEAD_SHA")" == .github/workflows/dependency-review.yml ]]; then
-            echo "ids=GHSA-c859-jr93-m5j4,GHSA-g3hv-75wg-m249" >> "$GITHUB_OUTPUT"
-            echo "::notice::PR #7 moved the two reviewed minimatch findings to the separately scanned docs lockfile."
+          reviewed=991c54e85400c7740a375ea73c12a3fd8b5c6416
+          parents=$(git log -1 --format=%P "$HEAD_SHA")
+          if [[ "$parents" == "$reviewed" ]]; then
+            changed=$(git diff --no-renames --name-only "$reviewed" "$HEAD_SHA")
+            if [[ "$changed" == .github/workflows/dependency-review.yml ]]; then
+              echo "ids=GHSA-8474-xrp6-wh69" >> "$GITHUB_OUTPUT"
+              echo "::warning file=example/Gemfile.lock::PR #9 retains GHSA-8474-xrp6-wh69 in Active Support 7.2.4 for CocoaPods. See Dependabot alert #512."
+            fi
           fi
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           fail-on-scopes: runtime, development, unknown
-          allow-ghsas: ${{ steps.typedoc.outputs.ids }}
+          allow-ghsas: ${{ steps.example.outputs.ids }}

@@ -17,7 +17,7 @@ npm install --no-save ../dtelecom-react-native-*.tgz "@dtelecom/livekit-client@$
 
 Keep only the candidate tarball in the repository root for this command. Run `npm ci` to restore the published pair. Update both example pins and regenerate the lockfile together after publication.
 
-For iOS, run `bundle install`, then `cd ios && bundle exec pod install` and return to the example directory. The Podfile includes the LiveKit source for the pinned WebRTC framework. Start Metro with `npm start`, then use `npm run ios` or `npm run android` in another terminal. Run `npm test` to check the invite and chat contracts.
+For iOS, use Ruby 3.3 or newer with Bundler. From the example directory, run `bundle install` and then `(cd ios && bundle exec pod install)` to use the locked CocoaPods toolchain. The Podfile includes the LiveKit source for the pinned WebRTC framework. Start Metro with `npm start`, then use `npm run ios` or `npm run android` in another terminal. Run `npm test` to check the invite and chat contracts.
 
 ### Install on your own phone
 

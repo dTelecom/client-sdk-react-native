@@ -44,9 +44,15 @@ jobs:
             -PcaptureTestSources="$GITHUB_WORKSPACE/ci/capture-processing/android" \
             :dtelecom_react-native:testDebugUnitTest --tests org.dtelecom.ci.CaptureProcessingTest
       - if: runner.os == 'macOS'
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '3.3'
+          working-directory: example
+          bundler-cache: true
+      - if: runner.os == 'macOS'
         working-directory: example/ios
         run: |
-          pod install
+          bundle exec pod install
           xcodebuild -workspace DtelecomRooms.xcworkspace -scheme DtelecomRooms -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - name: Check public Apple capture processor lifecycle
         if: runner.os == 'macOS'
