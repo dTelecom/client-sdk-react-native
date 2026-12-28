@@ -15,7 +15,7 @@ yarn test --runInBand
 npm pack
 ```
 
-The example is a separate React Native application. Install the local wrapper tarball in the example to exercise the same package layout and native autolinking as a consumer. Repack and reinstall after changing the SDK. When testing an unpublished room client, include its tarball in the same install. See the [example instructions](example/README.md).
+The example is a separate React Native application. Install the local wrapper tarball and its exact room client together in the example to exercise the same package layout and native autolinking as a consumer. Repack and reinstall after changing the SDK. When testing an unpublished room client, include its tarball in the same install. See the [example instructions](example/README.md).
 
 Open `example/ios/DtelecomRooms.xcworkspace` after CocoaPods installation to inspect the Apple build. Open `example/android` in Android Studio for the Android build.
 

@@ -8,6 +8,15 @@ Use Node 22.13 or newer within Node 22, React Native 0.86, Xcode with CocoaPods 
 
 Run `npm ci` from this directory to install the example and its pinned SDK dependencies.
 
+The committed manifest and lockfile use a published SDK and its matching room client. To test a local SDK build, run the following from the example directory after building and packing the SDK in the repository root.
+
+```sh
+client=$(node -p "require('../package.json').peerDependencies['@dtelecom/livekit-client']")
+npm install --no-save ../dtelecom-react-native-*.tgz "@dtelecom/livekit-client@$client"
+```
+
+Keep only the candidate tarball in the repository root for this command. Run `npm ci` to restore the published pair. Update both example pins and regenerate the lockfile together after publication.
+
 For iOS, run `bundle install`, then `cd ios && bundle exec pod install` and return to the example directory. The Podfile includes the LiveKit source for the pinned WebRTC framework. Start Metro with `npm start`, then use `npm run ios` or `npm run android` in another terminal. Run `npm test` to check the invite and chat contracts.
 
 ### Install on your own phone

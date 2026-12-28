@@ -2452,10 +2452,10 @@
   resolved "https://registry.npmjs.org/@conventional-changelog/template/-/template-1.4.1.tgz#cfb4cc394ef7adc60d221fe9547fcad2466b866f"
   integrity sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==
 
-"@dtelecom/livekit-client@1.13.2":
-  version "1.13.2"
-  resolved "https://registry.yarnpkg.com/@dtelecom/livekit-client/-/livekit-client-1.13.2.tgz#c5a4223779ae33ec95f6dd9401292bb09c10f696"
-  integrity sha512-+UoE1ITU6wCuaA2HerZHwZm5VywU1jWIACfAbTOZSYWt7rU6G7A3PBv6XbcbelY4pmwgPDfWDM14X877pB2dNQ==
+"@dtelecom/livekit-client@1.13.3":
+  version "1.13.3"
+  resolved "https://registry.yarnpkg.com/@dtelecom/livekit-client/-/livekit-client-1.13.3.tgz#48c7888840e94f81af9f2384aee4a92288ae1401"
+  integrity sha512-AqzWZjMpOC7xeMUAZUD22Okb3ukgJM0b45Hbuhysa+8AJEplBEJkFHBfTPnQ332F1jxNON4Z8jz3B4YI40BEUA==
   dependencies:
     eventemitter3 "^5.0.1"
     loglevel "^1.8.0"
