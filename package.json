@@ -80,7 +80,7 @@
     "typescript": "5.9.3",
     "@dtelecom/livekit-client": "1.13.3",
     "@react-native/babel-preset": "0.86.0",
-    "@react-native/jest-preset": "0.86.0",
+    "@react-native/jest-preset": "0.89.1",
     "react-test-renderer": "19.2.3"
   },
   "peerDependencies": {
